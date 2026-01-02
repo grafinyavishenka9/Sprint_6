@@ -9,14 +9,6 @@ from selenium.webdriver.firefox.options import Options
 
 class TestOrder:
 
-    driver = None
-
-    @classmethod
-    def setup_class(cls):
-        firefox_options = Options()
-        #firefox_options.add_argument('--headless')
-        cls.driver = webdriver.Firefox(options = firefox_options)
-
     @allure.title('Тест заказа самоката')
     @allure.description('Точка входа верхняя кнопка заказать')
     @pytest.mark.parametrize('params',[[OrderPageLocators.UPPER_ORDER_BUTTON,
@@ -50,9 +42,8 @@ class TestOrder:
                                        *Credentials.second_credentials                                       
                                        ]
                                        ] )
-    def test_order(self, params):
-        self.driver.get(main_site_url)
-        order_page = OrderPage(self.driver)
+    def test_order(self, driver, params):
+        order_page = OrderPage(driver)
         order_page.accept_cookie(OrderPageLocators.COOKIE_BUTTON)
         order_page.check_order(*params)
         order_confirm_text = order_page.get_order_is_ok_text(OrderPageLocators.STATUS_BUTTON)
@@ -65,6 +56,3 @@ class TestOrder:
         assert samokat_url == main_site_url
         assert dzen_url == dzen_site_url
         
-    @classmethod
-    def teardown_class(cls):
-        cls.driver.quit() 
