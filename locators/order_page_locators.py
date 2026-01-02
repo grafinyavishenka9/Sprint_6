@@ -22,3 +22,4 @@ class OrderPageLocators:
     YANDEX_LOGO = [By.CLASS_NAME, "Header_LogoYandex__3TSOI"]
     SAMOKAT_LOGO = [By.CLASS_NAME, "Header_LogoScooter__3lsAR"]
     DZEN_LOCATOR = [By.CLASS_NAME, 'dzen-layout--navigation-tab__text-2g']
+    

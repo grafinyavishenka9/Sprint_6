@@ -1,6 +1,5 @@
 import allure
 import pytest
-from selenium import webdriver
 from pages.order_page import OrderPage
 from data import Credentials
 from locators.order_page_locators import *
@@ -10,7 +9,6 @@ from selenium.webdriver.firefox.options import Options
 class TestOrder:
 
     @allure.title('Тест заказа самоката')
-    @allure.description('Точка входа верхняя кнопка заказать')
     @pytest.mark.parametrize('params',[[OrderPageLocators.UPPER_ORDER_BUTTON,
                                        OrderPageLocators.NAME_FIELD,
                                        OrderPageLocators.SURNAME_FIELD,
@@ -46,13 +44,23 @@ class TestOrder:
         order_page = OrderPage(driver)
         order_page.accept_cookie(OrderPageLocators.COOKIE_BUTTON)
         order_page.check_order(*params)
-        order_confirm_text = order_page.get_order_is_ok_text(OrderPageLocators.STATUS_BUTTON)
-        order_page.click_status_button(OrderPageLocators.STATUS_BUTTON)
+        order_confirm_text = order_page.get_order_is_ok_text(OrderPageLocators.ORDER_IS_OK_TEXT)     
+        assert "Заказ оформлен" in order_confirm_text
+        
+        
+
+    @allure.title('Тест перехода по логотипу "Самокат"')
+    def test_go_to_samokat_link(self,driver):
+        order_page = OrderPage(driver)
+        order_page.accept_cookie(OrderPageLocators.COOKIE_BUTTON)
         order_page.click_samokat_logo(OrderPageLocators.SAMOKAT_LOGO)
-        samokat_url =  order_page.get_url_samokat() 
-        order_page.click_yandex_logo(OrderPageLocators.YANDEX_LOGO)
-        dzen_url =  order_page.get_url_dzen(OrderPageLocators.DZEN_LOCATOR)        
-        assert order_confirm_text == "Посмотреть статус"
+        samokat_url =  order_page.get_url_samokat()
         assert samokat_url == main_site_url
+
+    @allure.title('Тест перехода по логотипу "Яндекс"')
+    def test_go_to_samokat_link(self,driver):
+        order_page = OrderPage(driver)
+        order_page.click_yandex_logo(OrderPageLocators.YANDEX_LOGO)
+        dzen_url =  order_page.get_url_dzen(OrderPageLocators.DZEN_LOCATOR)
         assert dzen_url == dzen_site_url
         
