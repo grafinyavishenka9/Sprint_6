@@ -58,9 +58,8 @@ class TestOrder:
         assert samokat_url == main_site_url
 
     @allure.title('Тест перехода по логотипу "Яндекс"')
-    def test_go_to_samokat_link(self,driver):
+    def test_go_to_yandex_link(self,driver):
         order_page = OrderPage(driver)
         order_page.click_yandex_logo(OrderPageLocators.YANDEX_LOGO)
         dzen_url =  order_page.get_url_dzen(OrderPageLocators.DZEN_LOCATOR)
         assert dzen_url == dzen_site_url
-        
