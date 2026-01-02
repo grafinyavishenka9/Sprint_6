@@ -49,9 +49,9 @@ class TestOrder:
         order_confirm_text = order_page.get_order_is_ok_text(OrderPageLocators.STATUS_BUTTON)
         order_page.click_status_button(OrderPageLocators.STATUS_BUTTON)
         order_page.click_samokat_logo(OrderPageLocators.SAMOKAT_LOGO)
-        samokat_url =  order_page.url_samokat() 
+        samokat_url =  order_page.get_url_samokat() 
         order_page.click_yandex_logo(OrderPageLocators.YANDEX_LOGO)
-        dzen_url =  order_page.url_dzen(OrderPageLocators.DZEN_LOCATOR)        
+        dzen_url =  order_page.get_url_dzen(OrderPageLocators.DZEN_LOCATOR)        
         assert order_confirm_text == "Посмотреть статус"
         assert samokat_url == main_site_url
         assert dzen_url == dzen_site_url

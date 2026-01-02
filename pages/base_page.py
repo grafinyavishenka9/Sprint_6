@@ -62,4 +62,19 @@ class BasePage:
     def select_color(self, locator, data, timeout=10):
         element = self.wait_for_element_visibility(locator, timeout)
         element.click()
-        
+
+    @allure.step('Получить URL Самоката')
+    def url_samokat(self):
+        return self.driver
+    
+    @allure.step('Получить URL Дзена')
+    def url_dzen(self,locator):
+        self.driver.switch_to.window(self.driver.window_handles[-1])
+        WebDriverWait(self.driver, timeout=60).until(EC.presence_of_element_located(locator))
+        return self.driver
+    
+    @allure.step('Проверяем содержимое ответа')
+    def check_answer_text(self, locator):
+        result = self.driver.find_element(*locator).text
+        return result
+    

@@ -76,14 +76,12 @@ class OrderPage(BasePage):
         self.send_keys_to_input(locator, data)
 
     @allure.step('Получить URL Самоката')
-    def url_samokat(self):
-        return self.driver.current_url
+    def get_url_samokat(self):
+        return self.url_samokat().current_url
     
     @allure.step('Получить URL Дзена')
-    def url_dzen(self,locator):
-        self.driver.switch_to.window(self.driver.window_handles[-1])
-        WebDriverWait(self.driver, timeout=60).until(EC.presence_of_element_located(locator))
-        return self.driver.current_url
+    def get_url_dzen(self,locator):
+        return self.url_dzen(locator).current_url
 
     def check_order(self, locator1, locator2, locator3, locator4, locator5, locator6, locator7, locator8, locator9, locator10, locator11, locator12, locator13, data2, data3, data4, data5, data6, data8, data9, data10, data11):
         self.click_order_button(locator1)
