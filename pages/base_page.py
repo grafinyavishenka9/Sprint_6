@@ -78,3 +78,7 @@ class BasePage:
         result = self.driver.find_element(*locator).text
         return result
     
+    @allure.step('Кликнуть по кнопке "да все привыкли", чтобы принять cookie, если она существует')
+    def accept_cookie(self,locator):
+        if not self.is_element_not_present(locator):
+            self.click_on_element(locator)

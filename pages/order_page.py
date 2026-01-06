@@ -6,11 +6,6 @@ from selenium.webdriver.support import expected_conditions as EC
 
 class OrderPage(BasePage):
 
-    @allure.step('Кликнуть по кнопке "да все привыкли", чтобы принять cookie, если она существует')
-    def accept_cookie(self,locator):
-        if not self.is_element_not_present(locator):
-            self.click_on_element(locator)
-
     @allure.step('Кликнуть по кнопке "Заказать"')
     def click_order_button(self,locator):
         self.click_on_element(locator)

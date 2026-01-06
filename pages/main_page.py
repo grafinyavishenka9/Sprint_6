@@ -1,12 +1,7 @@
 import allure
 from pages.base_page import BasePage
 
-class MainPage(BasePage):
-
-    @allure.step('Кликнуть по кнопке "да все привыкли", чтобы принять cookie, если она существует')
-    def accept_cookie(self,locator):
-        if not self.is_element_not_present(locator):
-            self.click_on_element(locator)   
+class MainPage(BasePage):     
        
     @allure.step('Кликнуть по элементу в "Вопросы о важном"')
     def select_and_click_question(self,locator):
