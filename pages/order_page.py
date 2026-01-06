@@ -30,9 +30,9 @@ class OrderPage(BasePage):
     def click_samokat_logo(self,locator):
         self.click_on_element(locator)
 
-    @allure.step('Получить текст об успешном оформлении заказа')
-    def get_order_is_ok_text(self,locator):
-        return self.get_text_on_element(locator)
+    @allure.step('Получить подтверждение об успешном оформлении заказа')
+    def get_order_is_ok(self,locator):
+        return self.wait_for_element_visibility(locator, timeout = 10).is_displayed()
 
     @allure.step('Ввести данные в поле "Имя"')
     def add_data_into_field_name(self, locator, data):

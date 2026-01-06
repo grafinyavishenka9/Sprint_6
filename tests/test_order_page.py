@@ -44,7 +44,7 @@ class TestOrder:
         order_page = OrderPage(driver)
         order_page.accept_cookie(OrderPageLocators.COOKIE_BUTTON)
         order_page.check_order(*params)
-        assert "Заказ оформлен" in order_page.get_order_is_ok_text(OrderPageLocators.ORDER_IS_OK_TEXT)       
+        assert order_page.get_order_is_ok(OrderPageLocators.ORDER_IS_OK_TEXT) == True
 
     @allure.title('Тест перехода по логотипу "Самокат"')
     def test_go_to_samokat_link(self,driver):
