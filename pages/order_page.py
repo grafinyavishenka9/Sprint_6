@@ -70,14 +70,6 @@ class OrderPage(BasePage):
     def add_data_into_field_comment(self, locator, data):
         self.send_keys_to_input(locator, data)
 
-    @allure.step('Получить URL Самоката')
-    def get_url_samokat(self):
-        return self.url_samokat().current_url
-    
-    @allure.step('Получить URL Дзена')
-    def get_url_dzen(self,locator):
-        return self.url_dzen(locator).current_url
-
     def check_order(self, locator1, locator2, locator3, locator4, locator5, locator6, locator7, locator8, locator9, locator10, locator11, locator12, locator13, data2, data3, data4, data5, data6, data8, data9, data10, data11):
         self.click_order_button(locator1)
         self.add_data_into_field_name(locator2, data2)

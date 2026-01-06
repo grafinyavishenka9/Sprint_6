@@ -65,13 +65,13 @@ class BasePage:
 
     @allure.step('Получить URL Самоката')
     def url_samokat(self):
-        return self.driver
+        return self.driver.current_url
     
     @allure.step('Получить URL Дзена')
     def url_dzen(self,locator):
         self.driver.switch_to.window(self.driver.window_handles[-1])
         WebDriverWait(self.driver, timeout=60).until(EC.presence_of_element_located(locator))
-        return self.driver
+        return self.driver.current_url
     
     @allure.step('Проверяем содержимое ответа')
     def check_answer_text(self, locator):
