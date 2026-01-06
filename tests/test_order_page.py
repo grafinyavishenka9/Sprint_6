@@ -44,22 +44,17 @@ class TestOrder:
         order_page = OrderPage(driver)
         order_page.accept_cookie(OrderPageLocators.COOKIE_BUTTON)
         order_page.check_order(*params)
-        order_confirm_text = order_page.get_order_is_ok_text(OrderPageLocators.ORDER_IS_OK_TEXT)     
-        assert "Заказ оформлен" in order_confirm_text
-        
-        
+        assert "Заказ оформлен" in order_page.get_order_is_ok_text(OrderPageLocators.ORDER_IS_OK_TEXT)       
 
     @allure.title('Тест перехода по логотипу "Самокат"')
     def test_go_to_samokat_link(self,driver):
         order_page = OrderPage(driver)
         order_page.accept_cookie(OrderPageLocators.COOKIE_BUTTON)
         order_page.click_samokat_logo(OrderPageLocators.SAMOKAT_LOGO)
-        samokat_url =  order_page.url_samokat()
-        assert samokat_url == main_site_url
+        assert order_page.url_samokat() == main_site_url
 
     @allure.title('Тест перехода по логотипу "Яндекс"')
     def test_go_to_yandex_link(self,driver):
         order_page = OrderPage(driver)
         order_page.click_yandex_logo(OrderPageLocators.YANDEX_LOGO)
-        dzen_url =  order_page.url_dzen(OrderPageLocators.DZEN_LOCATOR)
-        assert dzen_url == dzen_site_url
+        assert order_page.url_dzen(OrderPageLocators.DZEN_LOCATOR) == dzen_site_url
